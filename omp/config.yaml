@@ -3,13 +3,13 @@ modelRoles:
   smol: anthropic/claude-sonnet-5-5:low
   slow: anthropic/claude-opus-5-5:xhigh
   plan: anthropic/claude-opus-5-5:high
-  task: openai-codex/gpt-6.1-sol:medium
-  commit: openai-codex/gpt-6.1-sol:low
-  vision: openai-codex/gpt-6.1-sol:high
+  task: openai-codex/gpt-6.2-sol:medium
+  commit: openai-codex/gpt-6.2-sol:low
+  vision: openai-codex/gpt-6.2-sol:high
   advisor: anthropic/claude-opus-5-5:medium
   designer: anthropic/claude-opus-5-5:medium
   tiny: openai-codex/gpt-6-luna:high
-  fast_worker: openai-codex/gpt-6.1-sol:low
+  fast_worker: openai-codex/gpt-6.2-sol:low
 symbolPreset: nerd
 composer:
   shape: field
@@ -28,5 +28,5 @@ task:
   agentModelOverrides:
     scout: "@fast_worker"
     sonic: "@fast_worker"
-    reviewer: openai-codex/gpt-6.1-sol:high
-    security-reviewer: openai-codex/gpt-6.1-sol:high
+    reviewer: openai-codex/gpt-6.2-sol:high
+    security-reviewer: openai-codex/gpt-6.2-sol:high
