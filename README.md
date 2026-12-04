@@ -124,6 +124,20 @@ curl -fsSL https://omp.sh/install -o ~/omp-install.sh
 less ~/omp-install.sh                          # inspect, then press q
 sh ~/omp-install.sh --binary                   # pin with --ref vVERSION
 omp --version
+```
+
+`less` needs a terminal. Scripts and agents should use
+`cat ~/omp-install.sh` instead.
+
+Git access: outbound SSH is blocked, so use HTTPS. Create a fine-grained
+GitHub token limited to the repos you need. On the first `git clone` or
+`git push`, enter your GitHub username and the token as the password. Store it
+once so Git does not ask again (saved in plain text in `~/.git-credentials`,
+readable only by `agent`):
+
+```sh
+# AGENT
+git config --global credential.helper store
 cd ~/work
 git clone https://github.com/OWNER/REPO.git
 ```
@@ -207,6 +221,38 @@ including `~/work` and credentials.**
    `limactl copy omp:/tmp/work.tgz ~/work-backup.tgz`. The archive contains
    credentials; keep it private and delete it after restoring.
 2. In MAC:
+
+   ```sh
+   # MAC
+   limactl stop omp
+   limactl delete omp
+   limactl start --tty=false --name=omp sandbox/omp/lima.yaml
+   ```
+3. Repeat [step 3](#3-first-time-setup-inside-the-vm).
+
+### Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| `limactl: command not found` | `brew install lima` |
+| `instance "omp" is stopped` / cannot connect | `limactl start omp` |
+| `instance "omp" does not exist` | Run [step 1](#1-create-the-vm-once) |
+| `git clone` over SSH hangs or is rejected | Outbound SSH is blocked. Use the `https://` URL. |
+| Download or API call fails | Only TCP 80/443, DNS and NTP are allowed. Check reject counters with `sudo nft list ruleset` in MANAGEMENT. |
+| `Sorry, user agent is not allowed to execute …` | Expected. `agent` has no sudo. Use MANAGEMENT. |
+| Needs a LAN or VPN host | Blocked by design. See Security limits. |
+
+### Rules for agents
+
+- Run only in the `agent` account, inside the project under `~/work`.
+- Never use `sudo`, the MANAGEMENT shell, or `limactl` from inside the VM.
+- Never edit `/etc/nftables.conf`, `/etc/sudoers.d/`, or firewall rules.
+- Network is HTTPS (TCP 80/443) only. Use `https://` Git remotes. Do not try
+  SSH remotes, private/LAN addresses, or IPv6.
+- Do not store personal SSH private keys or broad-scope tokens in the VM.
+- When driving the VM from the Mac, use the non-interactive form in
+  [Daily session](#2-daily-session). `limactl shell` without a command and
+  `less` need a terminal.
 
 ### Security limits
 
