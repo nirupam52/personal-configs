@@ -240,7 +240,7 @@ including `~/work` and credentials.**
 | `git clone` over SSH hangs or is rejected | Outbound SSH is blocked. Use the `https://` URL. |
 | Download or API call fails | Only TCP 80/443, DNS and NTP are allowed. Check reject counters with `sudo nft list ruleset` in MANAGEMENT. |
 | `Sorry, user agent is not allowed to execute …` | Expected. `agent` has no sudo. Use MANAGEMENT. |
-| Needs a LAN or VPN host | Blocked by design. See Security limits. |
+| Needs a LAN or VPN host | Blocked by design. |
 
 ### Rules for agents
 
@@ -253,22 +253,3 @@ including `~/work` and credentials.**
 - When driving the VM from the Mac, use the non-interactive form in
   [Daily session](#2-daily-session). `limactl shell` without a command and
   `less` need a terminal.
-
-### Security limits
-
-- The VM has no host mounts, SSH-agent forwarding, or automatic application-port
-  exposure. Do not add anything that connects the VM to your Mac: file shares,
-  forwarded environment variables, or tools that relay your Mac's browser or
-  MCP servers into the VM.
-- A root-owned firewall blocks private IPv4 ranges and all external IPv6.
-  Public TCP 80/443, DNS, NTP, and the virtual DHCP/DNS services are allowed.
-  Outbound SSH is blocked.
-- If your LAN uses publicly routable IPv4 addresses, add its ranges to the
-  `non_public_v4` set in `sandbox/omp/lima.yaml`, then
-  [rebuild the VM](#rebuild-the-vm). VPN-only DNS and mandatory proxies may not
-  work.
-- Public web and DNS access permits data exfiltration. All projects and
-  credentials under `agent` share one trust level. Use another VM for untrusted
-  repositories.
-- A guest-root or kernel compromise defeats the guest firewall. Keep FileVault
-  enabled and back up work. VM disks and backups contain credentials.
