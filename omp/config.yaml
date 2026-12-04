@@ -30,3 +30,20 @@ task:
     sonic: "@fast_worker"
     reviewer: openai-codex/gpt-6.2-sol:high
     security-reviewer: openai-codex/gpt-6.2-sol:high
+auth:
+  encrypt: true
+secrets:
+  enabled: true
+tools:
+  restrictedFolders:
+    - ~/.ssh
+    - ~/.gnupg
+    - ~/.aws
+    - ~/.kube
+    - ~/.config/gh
+bash:
+  patterns:
+    - match: "git push*--force*"
+      approval: prompt
+    - match: "git push* -f*"
+      approval: prompt
