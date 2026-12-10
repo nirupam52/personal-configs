@@ -1,15 +1,16 @@
 modelRoles:
-  default: anthropic/claude-sonnet-5-5:high
-  smol: anthropic/claude-sonnet-5-5:low
+  default: openai-codex/gpt-6.2-sol:medium
+  smol: openai-codex/gpt-6-luna:high
   slow: anthropic/claude-opus-5-5:xhigh
   plan: anthropic/claude-opus-5-5:high
   task: openai-codex/gpt-6.2-sol:medium
-  commit: openai-codex/gpt-6.2-sol:low
+  commit: openai-codex/gpt-6-luna:high
   vision: openai-codex/gpt-6.2-sol:high
-  advisor: anthropic/claude-opus-5-5:medium
-  designer: anthropic/claude-opus-5-5:medium
+  advisor: anthropic/claude-sonnet-5-5:high
+  designer: anthropic/claude-opus-5-5:high
   tiny: openai-codex/gpt-6-luna:high
   fast_worker: openai-codex/gpt-6.2-sol:low
+  judge: openai-codex/gpt-6-luna:low
 symbolPreset: nerd
 composer:
   shape: field
@@ -24,17 +25,41 @@ dev:
 browser:
   enabled: false
 hideThinkingBlock: false
+defaultThinkingLevel: auto
+lsp:
+  diagnosticsOnEdit: true
+edit:
+  autoRepair:
+    enabled: true
+session:
+  warnCost: 20
+retry:
+  fallbackChains:
+    default:
+      - anthropic/claude-sonnet-5-5:high
+    task:
+      - anthropic/claude-sonnet-5-5:medium
+    smol:
+      - anthropic/claude-sonnet-5-5:low
 task:
   agentModelOverrides:
     scout: "@fast_worker"
     sonic: "@fast_worker"
-    reviewer: openai-codex/gpt-6.2-sol:high
-    security-reviewer: openai-codex/gpt-6.2-sol:high
+    reviewer: anthropic/claude-opus-5-5:high
+    security-reviewer: anthropic/claude-opus-5-5:high
+  enableLsp: true
 auth:
   encrypt: true
 secrets:
   enabled: true
 tools:
+  approvalMode: write
+  approval:
+    bash: allow
+    commit: allow
+    eval: allow
+    task: allow
+    debug: allow
   restrictedFolders:
     - ~/.ssh
     - ~/.gnupg
@@ -47,4 +72,12 @@ bash:
     - match: "git push*--force*"
       approval: prompt
     - match: "git push* -f*"
+      approval: prompt
+    - match: "sudo *"
+      approval: prompt
+    - match: "gh repo delete*"
+      approval: prompt
+    - match: "gh api*-X DELETE*"
+      approval: prompt
+    - match: "gh api*--method DELETE*"
       approval: prompt
